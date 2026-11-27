@@ -84,7 +84,10 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         <div className="topbar">
           <div className="container topbar-inner">
             <span><MapPin size={14} /> Based in Ardmore, serving Waterford & East Cork</span>
-            <a href="mailto:hello@roundtowerit.ie"><Mail size={14} /> hello@roundtowerit.ie</a>
+            <div className="topbar-contact">
+              <a className="topbar-phone" href="tel:+353851620158"><Phone size={14} /> 085 162 0158</a>
+              <a className="topbar-email" href="mailto:hello@roundtowerit.ie"><Mail size={14} /> hello@roundtowerit.ie</a>
+            </div>
           </div>
         </div>
         <div className="container nav-row">
@@ -149,6 +152,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <Link className="button button-primary mobile-cta" to="/contact">
               Talk to an engineer <ArrowRight size={16} />
             </Link>
+            <a className="mobile-email" href="tel:+353851620158"><Phone size={15} /> 085 162 0158</a>
             <a className="mobile-email" href="mailto:hello@roundtowerit.ie">hello@roundtowerit.ie</a>
           </nav>
         )}
@@ -184,9 +188,9 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <a className="footer-email" href="mailto:hello@roundtowerit.ie">
               <Mail size={15} /> hello@roundtowerit.ie
             </a>
-            <Link className="footer-email" to="/contact">
-              <Phone size={15} /> Request a call
-            </Link>
+            <a className="footer-email" href="tel:+353851620158">
+              <Phone size={15} /> 085 162 0158
+            </a>
           </div>
         </div>
         <div className="container footer-bottom">

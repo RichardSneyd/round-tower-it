@@ -150,6 +150,7 @@ export function ContactPage() {
               <span className="eyebrow">Get in touch directly</span>
               <h2>Prefer a quick chat?</h2>
               <p>Reach out directly and tell us what is going on.</p>
+              <a href="tel:+353851620158"><Phone size={17} /> 085 162 0158</a>
               <a href="mailto:hello@roundtowerit.ie"><Mail size={17} /> hello@roundtowerit.ie</a>
               <Link to="/contact"><Phone size={17} /> Request a call back using the form</Link>
               <span><MapPin size={17} /> Ardmore, Co. Waterford · Serving West Waterford & East Cork</span>

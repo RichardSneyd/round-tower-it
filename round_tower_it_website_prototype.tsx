@@ -352,9 +352,9 @@ const Navbar = () => {
             </span>
           </div>
           <div className="flex items-center gap-5 font-mono">
-            <a href="tel:+3532400000" className="hover:text-white transition-colors inline-flex items-center gap-1.5">
+            <a href="tel:+353851620158" className="hover:text-white transition-colors inline-flex items-center gap-1.5">
               <Phone className="w-3 h-3 text-amber-400" />
-              024 94XXX / 087 XXX XXXX
+              085 162 0158
             </a>
             <a href="mailto:hello@roundtowerit.ie" className="hover:text-white transition-colors inline-flex items-center gap-1.5">
               <Mail className="w-3 h-3 text-teal-400" />
@@ -564,7 +564,7 @@ const Footer = () => {
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-teal-400 shrink-0" />
-                <span>024 94XXX / 087 XXX XXXX</span>
+                <span>085 162 0158</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-teal-400 shrink-0" />
@@ -2041,7 +2041,7 @@ const ContactPage = () => {
                 <div className="flex items-start gap-3">
                   <Phone className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-bold text-white">024 94XXX / 087 XXX XXXX</p>
+                    <p className="font-bold text-white">085 162 0158</p>
                     <p className="text-xs text-slate-400">Mon–Fri, 8:30am – 6:00pm (24/7 SLA Emergency Line for MSP Clients)</p>
                   </div>
                 </div>
