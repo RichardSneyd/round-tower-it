@@ -1,0 +1,167 @@
+import { useState, type FormEvent } from 'react';
+import { ArrowRight, CheckCircle2, Mail, MapPin, Phone } from 'lucide-react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { PageIntro } from '../components/PageIntro';
+import { contactTowns, serviceAreas } from '../data/siteData';
+import { usePageMeta } from '../hooks/usePageMeta';
+
+interface Enquiry {
+  name: string;
+  business: string;
+  email: string;
+  phone: string;
+  town: string;
+  services: string[];
+  timeline: string;
+  details: string;
+}
+
+function createMailto(enquiry: Enquiry) {
+  const subject = `Website enquiry from ${enquiry.business}`;
+  const body = [
+    `Name: ${enquiry.name}`,
+    `Business: ${enquiry.business}`,
+    `Email: ${enquiry.email}`,
+    `Phone: ${enquiry.phone}`,
+    `Location: ${enquiry.town}`,
+    `Interested in: ${enquiry.services.length ? enquiry.services.join(', ') : 'General enquiry'}`,
+    `Preferred timeline: ${enquiry.timeline}`,
+    '',
+    'Project or support details:',
+    enquiry.details || 'Not provided',
+  ].join('\n');
+
+  return `mailto:hello@roundtowerit.ie?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+export function ContactPage() {
+  const [searchParams] = useSearchParams();
+  const preselectedService = searchParams.get('service');
+  const preselectedTown = searchParams.get('town');
+  const workshop = searchParams.get('workshop');
+  const [enquiry, setEnquiry] = useState<Enquiry>(() => ({
+    name: '',
+    business: '',
+    email: '',
+    phone: '',
+    town: contactTowns.find((town) => town === preselectedTown) ?? 'Ardmore',
+    services: preselectedService ? [preselectedService] : [],
+    timeline: 'Within 2–4 weeks',
+    details: workshop ? `I'm interested in the "${workshop}" workshop.` : '',
+  }));
+  const [emailDraft, setEmailDraft] = useState('');
+  usePageMeta(
+    'Contact Round Tower IT | Request a quote or site visit',
+    'Get in touch with Round Tower IT in Ardmore about local IT support, business networks, software, and training.',
+  );
+
+  function update<K extends keyof Enquiry>(key: K, value: Enquiry[K]) {
+    setEnquiry((current) => ({ ...current, [key]: value }));
+  }
+
+  function toggleService(service: string) {
+    setEnquiry((current) => ({
+      ...current,
+      services: current.services.includes(service)
+        ? current.services.filter((item) => item !== service)
+        : [...current.services, service],
+    }));
+  }
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setEmailDraft(createMailto(enquiry));
+  }
+
+  return (
+    <>
+      <PageIntro
+        eyebrow="A real person, ready to help"
+        title="Tell us what you need."
+        description="Share a little about your business and what you have in mind. We’ll help you work out a sensible next step."
+      />
+      <section className="section contact-section">
+        <div className="container contact-layout">
+          <div>
+            {emailDraft ? (
+              <div className="enquiry-confirmation" role="status">
+                <span className="confirmation-icon"><CheckCircle2 size={26} /></span>
+                <span className="eyebrow">Your enquiry is ready</span>
+                <h2>One more step to send it.</h2>
+                <p>
+                  Your email app should open with the details filled in. The
+                  enquiry is only sent when you press send in your email app.
+                </p>
+                <a className="button button-primary" href={emailDraft}>
+                  Open email draft <Mail size={16} />
+                </a>
+                <button className="text-button" onClick={() => setEmailDraft('')} type="button">
+                  Edit my enquiry
+                </button>
+              </div>
+            ) : (
+              <form className="contact-form" onSubmit={handleSubmit}>
+                <div className="form-heading"><span className="eyebrow">Send us a note</span><h2>What can we help with?</h2></div>
+                <div className="form-grid">
+                  <label className="form-field">Your name <span aria-hidden="true">*</span>
+                    <input autoComplete="name" onChange={(event) => update('name', event.target.value)} required value={enquiry.name} />
+                  </label>
+                  <label className="form-field">Business / organisation <span aria-hidden="true">*</span>
+                    <input autoComplete="organization" onChange={(event) => update('business', event.target.value)} required value={enquiry.business} />
+                  </label>
+                  <label className="form-field">Work email <span aria-hidden="true">*</span>
+                    <input autoComplete="email" onChange={(event) => update('email', event.target.value)} required type="email" value={enquiry.email} />
+                  </label>
+                  <label className="form-field">Phone number
+                    <input autoComplete="tel" onChange={(event) => update('phone', event.target.value)} type="tel" value={enquiry.phone} />
+                  </label>
+                  <label className="form-field">Your town
+                    <select onChange={(event) => update('town', event.target.value)} value={enquiry.town}>
+                      {contactTowns.map((town) => <option key={town}>{town}</option>)}
+                    </select>
+                  </label>
+                  <label className="form-field">When are you looking?
+                    <select onChange={(event) => update('timeline', event.target.value)} value={enquiry.timeline}>
+                      {['As soon as possible', 'Within 2–4 weeks', 'Planning for later'].map((timeline) => <option key={timeline}>{timeline}</option>)}
+                    </select>
+                  </label>
+                </div>
+                <fieldset className="service-options">
+                  <legend>What are you interested in?</legend>
+                  <div className="service-option-list">
+                    {serviceAreas.map((service) => (
+                      <label className={enquiry.services.includes(service) ? 'service-option checked' : 'service-option'} key={service}>
+                        <input checked={enquiry.services.includes(service)} onChange={() => toggleService(service)} type="checkbox" />
+                        {service}
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+                <label className="form-field">A little more about it
+                  <textarea onChange={(event) => update('details', event.target.value)} placeholder="What are you hoping to improve? Any useful details about your team or premises?" rows={5} value={enquiry.details} />
+                </label>
+                <p className="form-note">This site prepares an email addressed to Round Tower IT. It does not send or store your information; you review and send the email yourself.</p>
+                <button className="button button-primary form-submit" type="submit">Prepare enquiry email <ArrowRight size={16} /></button>
+              </form>
+            )}
+          </div>
+          <aside className="contact-aside">
+            <div className="contact-direct">
+              <span className="eyebrow">Get in touch directly</span>
+              <h2>Prefer a quick chat?</h2>
+              <p>Reach out directly and tell us what is going on.</p>
+              <a href="mailto:hello@roundtowerit.ie"><Mail size={17} /> hello@roundtowerit.ie</a>
+              <Link to="/contact"><Phone size={17} /> Request a call back using the form</Link>
+              <span><MapPin size={17} /> Ardmore, Co. Waterford · Serving West Waterford & East Cork</span>
+            </div>
+            <div className="survey-card">
+              <h3>What happens next?</h3>
+              <ol><li>Tell us what you’re looking for.</li><li>We’ll get back to you to understand the details.</li><li>If it makes sense, we’ll arrange a visit or outline the next steps.</li></ol>
+            </div>
+            <Link className="aside-link" to="/coverage">Check local coverage <ArrowRight size={15} /></Link>
+          </aside>
+        </div>
+      </section>
+    </>
+  );
+}
