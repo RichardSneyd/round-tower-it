@@ -19,6 +19,6 @@ The contact form validates the enquiry and prepares a message in the visitor's e
 
 The workflow in `.github/workflows/deploy.yml` builds and deploys the site when code is pushed to `main` or `master` (and can also be started manually). In the repository's **Settings → Pages**, choose **GitHub Actions** as the build and deployment source.
 
-The Vite build automatically uses the repository name as its base path in GitHub Actions, and uses `/` during local development.
+The custom domain is `roundtowerit.ie`. The `public/CNAME` file is copied into each deployment, and Vite uses `/` as its base path so assets and client-side routes resolve from the domain root.
 
 
