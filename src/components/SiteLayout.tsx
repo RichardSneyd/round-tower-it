@@ -52,7 +52,7 @@ function Brand({
         <span className={inverted ? 'brand-name brand-name-light' : 'brand-name'}>
           Round Tower <span>IT</span>
         </span>
-        <span className="brand-tagline">Managed IT · Networks · Code</span>
+        <span className="brand-tagline">Managed IT · Networks · Web Development</span>
       </span>
     </span>
   );
@@ -86,7 +86,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <span><MapPin size={14} /> Based in Ardmore, serving Waterford & East Cork</span>
             <div className="topbar-contact">
               <a className="topbar-phone" href="tel:+353851620158"><Phone size={14} /> 085 162 0158</a>
-              <a className="topbar-email" href="mailto:hello@roundtowerit.ie"><Mail size={14} /> hello@roundtowerit.ie</a>
+              <a className="topbar-email" href="mailto:info@roundtowerit.ie"><Mail size={14} /> info@roundtowerit.ie</a>
             </div>
           </div>
         </div>
@@ -115,8 +115,8 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           >
             {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
           </button>
-          <Link className="button button-primary nav-cta" to="/contact">
-            Talk to an engineer <ArrowRight size={16} />
+          <Link className="button button-primary nav-cta" to="/contact?service=Managed%20IT%20%26%20MSP">
+            Discuss managed IT <ArrowRight size={16} />
           </Link>
           <button
             aria-expanded={menuOpen}
@@ -149,11 +149,11 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
               {theme === 'light' ? 'Dark mode' : 'Light mode'}
             </button>
-            <Link className="button button-primary mobile-cta" to="/contact">
-              Talk to an engineer <ArrowRight size={16} />
+            <Link className="button button-primary mobile-cta" to="/contact?service=Managed%20IT%20%26%20MSP">
+              Discuss managed IT <ArrowRight size={16} />
             </Link>
             <a className="mobile-email" href="tel:+353851620158"><Phone size={15} /> 085 162 0158</a>
-            <a className="mobile-email" href="mailto:hello@roundtowerit.ie">hello@roundtowerit.ie</a>
+            <a className="mobile-email" href="mailto:info@roundtowerit.ie">info@roundtowerit.ie</a>
           </nav>
         )}
       </header>
@@ -164,7 +164,8 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <Link className="brand-link" to="/"><Brand inverted /></Link>
             <p>
               One local technology partner, from dependable business networks
-              to managed IT, custom software, and practical staff training.
+              to managed IT, website development and maintenance, custom software,
+              and practical staff training.
             </p>
             <span className="availability"><i /> Supporting the N25 corridor</span>
           </div>
@@ -185,8 +186,8 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           <div>
             <h2>Get in touch</h2>
             <p>Ardmore, Co. Waterford<br />Ireland</p>
-            <a className="footer-email" href="mailto:hello@roundtowerit.ie">
-              <Mail size={15} /> hello@roundtowerit.ie
+            <a className="footer-email" href="mailto:info@roundtowerit.ie">
+              <Mail size={15} /> info@roundtowerit.ie
             </a>
             <a className="footer-email" href="tel:+353851620158">
               <Phone size={15} /> 085 162 0158

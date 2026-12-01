@@ -16,16 +16,16 @@ export function ServicesPage() {
     [activeFilter],
   );
   usePageMeta(
-    'IT Services | Round Tower IT, Waterford & East Cork',
-    'Explore managed IT support, cabling and Wi-Fi, software, and practical IT training for local businesses.',
+    'Managed IT & Business IT Support in Waterford | Round Tower IT',
+    'Managed IT services for small businesses in Waterford and East Cork. Get local IT support, Microsoft 365 administration, cybersecurity, backups, and helpdesk support.',
   );
 
   return (
     <>
       <PageIntro
-        eyebrow="The right help, without the runaround"
-        title="Practical technology services for local businesses."
-        description="Ask for help with a single challenge or build a dependable relationship across your IT, networks, and software."
+        eyebrow="Local managed IT services · Ardmore, Co. Waterford"
+        title="Business IT support for Waterford & East Cork."
+        description="Get managed IT support, Microsoft 365 help, cybersecurity, and on-site IT services for your small business. Add network, website, or software support as needed."
       >
         <div className="filter-list" role="group" aria-label="Filter services">
           {filters.map((filter) => (
@@ -67,10 +67,10 @@ export function ServicesPage() {
           ))}
         </div>
         <div className="container msp-intro">
-          <span className="eyebrow">Ongoing support</span>
-          <h2>A support plan that fits your business.</h2>
-          <p>Every business is different. Let’s talk about your team, your systems, and the level of support that makes sense before recommending a plan.</p>
-          <Link className="button button-dark" to="/contact?service=Managed%20IT%20%26%20MSP">Discuss ongoing support <ArrowRight size={16} /></Link>
+          <span className="eyebrow">Managed IT support for local businesses</span>
+          <h2>Looking for an outsourced IT support partner?</h2>
+          <p>Talk with a local engineer about your team, devices, Microsoft 365, cybersecurity, and the level of ongoing support your business needs.</p>
+          <Link className="button button-dark" to="/contact?service=Managed%20IT%20%26%20MSP">Discuss managed IT support <ArrowRight size={16} /></Link>
         </div>
       </section>
     </>

@@ -356,9 +356,9 @@ const Navbar = () => {
               <Phone className="w-3 h-3 text-amber-400" />
               085 162 0158
             </a>
-            <a href="mailto:hello@roundtowerit.ie" className="hover:text-white transition-colors inline-flex items-center gap-1.5">
+            <a href="mailto:info@roundtowerit.ie" className="hover:text-white transition-colors inline-flex items-center gap-1.5">
               <Mail className="w-3 h-3 text-teal-400" />
-              hello@roundtowerit.ie
+              info@roundtowerit.ie
             </a>
           </div>
         </div>
@@ -450,7 +450,7 @@ const Navbar = () => {
             </span>
             <span className="flex items-center gap-2">
               <Mail className="w-4 h-4 text-teal-600" />
-              hello@roundtowerit.ie
+              info@roundtowerit.ie
             </span>
           </div>
         </div>
@@ -568,7 +568,7 @@ const Footer = () => {
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-teal-400 shrink-0" />
-                <span>hello@roundtowerit.ie</span>
+                <span>info@roundtowerit.ie</span>
               </li>
             </ul>
             <div className="mt-5">
@@ -2049,7 +2049,7 @@ const ContactPage = () => {
                 <div className="flex items-start gap-3">
                   <Mail className="w-5 h-5 text-teal-400 shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-bold text-white">hello@roundtowerit.ie</p>
+                    <p className="font-bold text-white">info@roundtowerit.ie</p>
                     <p className="text-xs text-slate-400">Same-day response on all quotes &amp; surveys</p>
                   </div>
                 </div>

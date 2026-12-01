@@ -1,6 +1,7 @@
 import {
   Code2,
   GraduationCap,
+  Globe,
   Network,
   ShieldCheck,
   type LucideIcon,
@@ -21,10 +22,10 @@ export const services: Service[] = [
   {
     id: 'msp',
     category: 'Managed IT & MSP',
-    title: 'Managed IT support & cybersecurity',
-    tagline: 'Proactive support, practical security, and a real local engineer.',
+    title: 'Managed IT support for small businesses',
+    tagline: 'Proactive IT support, cybersecurity, and a local engineer who knows your business.',
     summary:
-      'Straightforward, ongoing IT care for growing Irish businesses. Keep devices patched, Microsoft 365 protected, and your team supported without being passed between call-centre queues.',
+      'Outsourced IT support and managed IT services for small businesses across Waterford and East Cork. Keep devices secure, Microsoft 365 running smoothly, and your team supported by one local point of contact.',
     deliverables: [
       'Proactive device monitoring and patch management',
       'Microsoft 365 administration, licensing, and migration',
@@ -55,21 +56,38 @@ export const services: Service[] = [
     icon: Network,
   },
   {
-    id: 'software',
-    category: 'Web & Custom Software',
-    title: 'Websites, software & useful automation',
-    tagline: 'Make your online presence work harder and your admin work less.',
+    id: 'web-development',
+    category: 'Web Development & Maintenance',
+    title: 'Website design, development & maintenance',
+    tagline: 'A professional website that stays secure, current, and useful.',
     summary:
-      'From a sharp, mobile-friendly business website to a small internal tool or workflow automation, get practical software built around how your business works.',
+      'Website design, development, and ongoing website maintenance for small businesses in Waterford and East Cork. Get a mobile-friendly website built around your services, then keep it updated, secure, and performing well.',
     deliverables: [
-      'Responsive business websites and online storefronts',
-      'Search-friendly content and performance improvements',
+      'New business websites and website redesigns',
+      'Mobile-friendly design and accessibility improvements',
+      'Local SEO foundations, on-page content, and performance improvements',
+      'Website updates, software patches, and security checks',
+      'Website backups, uptime checks, and recovery planning',
+      'Content changes and practical ongoing website support',
+    ],
+    idealFor: 'Local businesses that need a new website or reliable ongoing website maintenance',
+    icon: Globe,
+  },
+  {
+    id: 'software',
+    category: 'Custom Software & Automation',
+    title: 'Custom software & business automation',
+    tagline: 'Make repetitive admin simpler with tools built around your business.',
+    summary:
+      'Practical custom software for local businesses, from internal tools and customer forms to integrations and workflow automation. Improve the way your team works without adding unnecessary complexity.',
+    deliverables: [
       'Custom internal tools, forms, and customer portals',
       'Integrations between the systems your team already uses',
       'Python and PowerShell scripts for repetitive admin',
-      'Ongoing updates, hosting guidance, and support',
+      'Workflow reviews and automation planning',
+      'Ongoing improvements and technical support',
     ],
-    idealFor: 'Businesses ready to improve their website or simplify manual work',
+    idealFor: 'Businesses looking to reduce manual work or connect existing systems',
     icon: Code2,
   },
   {
@@ -225,7 +243,8 @@ export const coverageTowns: CoverageTown[] = [
 export const serviceAreas = [
   'Managed IT & MSP',
   'Cabling & Wi-Fi',
-  'Web & custom software',
+  'Web Development & Maintenance',
+  'Custom Software & Automation',
   'IT training',
 ] as const;
 

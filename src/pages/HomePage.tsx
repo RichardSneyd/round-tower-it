@@ -22,9 +22,13 @@ const recommendations: Record<string, { title: string; detail: string }> = {
     title: 'A network that works where you do',
     detail: 'Plan a site visit to review Wi-Fi coverage, cabling, and connectivity across your premises.',
   },
-  'Web & Custom Software': {
+  'Web Development & Maintenance': {
+    title: 'A business website that stays up to date',
+    detail: 'Talk about a new website, a redesign, or ongoing updates, security, and maintenance.',
+  },
+  'Custom Software & Automation': {
     title: 'A useful next step for your business',
-    detail: 'Talk through a new website, a small custom tool, or a repetitive process that could be automated.',
+    detail: 'Talk through a custom business tool, a system integration, or a repetitive process that could be automated.',
   },
   'IT Training': {
     title: 'Practical skills for your whole team',
@@ -36,8 +40,8 @@ export function HomePage() {
   const [focus, setFocus] = useState('Managed IT & MSP');
   const [team, setTeam] = useState('5–15 people');
   usePageMeta(
-    'Round Tower IT | Local IT, networks & software in Waterford and East Cork',
-    'Managed IT support, business networks, custom software, and practical training for businesses in Waterford and East Cork.',
+    'Managed IT Support in Waterford & East Cork | Round Tower IT',
+    'Local managed IT support for small businesses in Waterford and East Cork. Microsoft 365, cybersecurity, backups, helpdesk and on-site IT support from Ardmore.',
   );
 
   return (
@@ -47,19 +51,20 @@ export function HomePage() {
         <div className="container hero-layout">
           <div className="hero-copy">
             <span className="eyebrow eyebrow-pill"><MapPin size={14} /> Ardmore-based · Waterford & East Cork</span>
-            <h1>Good technology makes <em>good work</em> possible.</h1>
+            <h1>Managed IT support for businesses in <em>Waterford & East Cork.</em></h1>
             <p className="hero-lede">
-              A local engineer for the whole picture: dependable IT support,
-              better business networks, and software that fits the way you work.
+              Reliable IT support for small businesses, professional practices,
+              and local teams. One local point of contact for Microsoft 365,
+              cybersecurity, backups, helpdesk, and on-site support.
             </p>
             <div className="hero-actions">
-              <Link className="button button-primary" to="/contact">Let’s talk <ArrowRight size={17} /></Link>
-              <Link className="text-link" to="/services">See what we do <MoveUpRight size={16} /></Link>
+              <Link className="button button-primary" to="/contact?service=Managed%20IT%20%26%20MSP">Discuss managed IT support <ArrowRight size={17} /></Link>
+              <Link className="text-link" to="/services">Explore IT services <MoveUpRight size={16} /></Link>
             </div>
             <div className="hero-proof">
-              <span><Check size={15} /> Straight answers</span>
-              <span><Check size={15} /> Local, personal support</span>
-              <span><Check size={15} /> From networks to software</span>
+              <span><Check size={15} /> Proactive business IT support</span>
+              <span><Check size={15} /> Local, personal service</span>
+              <span><Check size={15} /> Microsoft 365 & cybersecurity</span>
             </div>
           </div>
           <div className="hero-art" aria-label="Illustration of the Round Tower IT network">
@@ -89,9 +94,9 @@ export function HomePage() {
       <section className="section section-services">
         <div className="container">
           <div className="section-heading">
-            <span className="eyebrow">One partner, connected solutions</span>
-            <h2>Technology that works <em>together.</em></h2>
-            <p>Get help with one project or a long-term partner for the moving parts of your business technology.</p>
+            <span className="eyebrow">Managed IT services for local businesses</span>
+            <h2>Business IT support across <em>Waterford & East Cork.</em></h2>
+            <p>Start with managed IT support, cybersecurity, and Microsoft 365. Add network, website, or software help when your business needs it.</p>
           </div>
           <div className="service-grid">
             {services.map(({ id, title, summary, icon: Icon, category }) => (
@@ -117,9 +122,10 @@ export function HomePage() {
             <span className="eyebrow">Small enough to know you</span>
             <h2>Nearby when it matters.<br /><em>Thoughtful all the time.</em></h2>
             <p>
-              No hand-offs between unrelated contractors. Talk directly with
-              the person who understands your systems, whether you need a
-              network sorted or a better way to handle everyday work.
+              Get local IT support from one point of contact who understands
+              your systems. We support businesses in Ardmore, Dungarvan,
+              Youghal, Lismore, Cappoquin, and Midleton with managed IT,
+              cybersecurity, and on-site help.
             </p>
             <Link className="button button-light" to="/coverage">Where we work <ArrowRight size={16} /></Link>
           </div>
@@ -136,9 +142,9 @@ export function HomePage() {
       <section className="section section-finder">
         <div className="container finder-layout">
           <div className="finder-intro">
-            <span className="eyebrow"><Sparkles size={14} /> A helpful place to start</span>
-            <h2>What would make work <em>a little easier?</em></h2>
-            <p>Choose what is on your mind and we’ll point you toward a useful first conversation. No automated quotes or guesswork.</p>
+            <span className="eyebrow"><Sparkles size={14} /> Find the right IT support</span>
+            <h2>What does your business <em>need help with?</em></h2>
+            <p>Choose a service and we’ll prepare your enquiry with the right details. No automated quotes or guesswork.</p>
           </div>
           <div className="finder-card">
             <label className="field-label" htmlFor="focus">What are you looking at?</label>
@@ -165,7 +171,7 @@ export function HomePage() {
       <section className="closing-band">
         <div className="container closing-inner">
           <div><span className="eyebrow">A good first step</span><h2>Let’s make your technology <em>make sense.</em></h2></div>
-          <Link className="button button-light" to="/contact">Start a conversation <ArrowRight size={16} /></Link>
+          <Link className="button button-light" to="/contact?service=Managed%20IT%20%26%20MSP">Discuss managed IT support <ArrowRight size={16} /></Link>
         </div>
       </section>
     </>

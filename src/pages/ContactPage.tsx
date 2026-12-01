@@ -31,7 +31,7 @@ function createMailto(enquiry: Enquiry) {
     enquiry.details || 'Not provided',
   ].join('\n');
 
-  return `mailto:hello@roundtowerit.ie?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return `mailto:info@roundtowerit.ie?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 export function ContactPage() {
@@ -51,8 +51,8 @@ export function ContactPage() {
   }));
   const [emailDraft, setEmailDraft] = useState('');
   usePageMeta(
-    'Contact Round Tower IT | Request a quote or site visit',
-    'Get in touch with Round Tower IT in Ardmore about local IT support, business networks, software, and training.',
+    'Contact Round Tower IT | Waterford IT Support',
+    'Contact Round Tower IT in Ardmore for managed IT support, business IT support, Microsoft 365, and cybersecurity in Waterford and East Cork.',
   );
 
   function update<K extends keyof Enquiry>(key: K, value: Enquiry[K]) {
@@ -151,7 +151,7 @@ export function ContactPage() {
               <h2>Prefer a quick chat?</h2>
               <p>Reach out directly and tell us what is going on.</p>
               <a href="tel:+353851620158"><Phone size={17} /> 085 162 0158</a>
-              <a href="mailto:hello@roundtowerit.ie"><Mail size={17} /> hello@roundtowerit.ie</a>
+              <a href="mailto:info@roundtowerit.ie"><Mail size={17} /> info@roundtowerit.ie</a>
               <Link to="/contact"><Phone size={17} /> Request a call back using the form</Link>
               <span><MapPin size={17} /> Ardmore, Co. Waterford · Serving West Waterford & East Cork</span>
             </div>

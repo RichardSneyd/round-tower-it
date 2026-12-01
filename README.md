@@ -13,7 +13,7 @@ Create a production build with `npm run build`. The build also writes a `404.htm
 
 ## Enquiries
 
-The contact form validates the enquiry and prepares a message in the visitor's email application. It does not claim to send or store enquiries; the visitor reviews and sends the email to `hello@roundtowerit.ie`.
+The contact form validates the enquiry and prepares a message in the visitor's email application. It does not claim to send or store enquiries; the visitor reviews and sends the email to `info@roundtowerit.ie`.
 
 ## GitHub Pages deployment
 
