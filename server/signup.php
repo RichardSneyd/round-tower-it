@@ -80,6 +80,11 @@ $company = trim((string) ($input['company'] ?? ''));
 $name = trim((string) ($input['name'] ?? ''));
 $email = strtolower(trim((string) ($input['email'] ?? '')));
 $phone = trim((string) ($input['phone'] ?? ''));
+$locationName = trim((string) ($input['location_name'] ?? ''));
+$locationAddress = trim((string) ($input['location_address'] ?? ''));
+$locationCity = trim((string) ($input['location_city'] ?? ''));
+$locationCounty = trim((string) ($input['location_county'] ?? ''));
+$locationEircode = trim((string) ($input['location_eircode'] ?? ''));
 $users = filter_var($input['users'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 10000]]);
 $details = trim((string) ($input['details'] ?? ''));
 $consent = (bool) ($input['consent'] ?? false);
@@ -93,6 +98,15 @@ if ($company === '' || $name === '' || $email === '' || !filter_var($email, FILT
 }
 if ($users === false) {
     respond(422, ['success' => false, 'message' => 'Please enter a valid number of users or devices']);
+}
+if (
+    strlen($locationName) > 100
+    || strlen($locationAddress) > 255
+    || strlen($locationCity) > 100
+    || strlen($locationCounty) > 100
+    || strlen($locationEircode) > 32
+) {
+    respond(422, ['success' => false, 'message' => 'Please shorten the primary location details']);
 }
 if (!$consent) {
     respond(422, ['success' => false, 'message' => 'Please accept the contact and processing consent']);
@@ -186,6 +200,71 @@ if (!$clientId) {
     respond(502, ['success' => false, 'message' => 'ITFlow did not return a client identifier']);
 }
 
+$locationId = 0;
+$hasLocationDetails = $locationName !== ''
+    || $locationAddress !== ''
+    || $locationCity !== ''
+    || $locationCounty !== ''
+    || $locationEircode !== '';
+
+if ($hasLocationDetails) {
+    if ($locationName === '') {
+        $locationName = 'Main location';
+    }
+
+    $existingLocations = itflowRequest($apiUrl, $apiKey, 'GET', '/api/v1/locations/read.php', ['client_id' => $clientId]);
+    if (($existingLocations['success'] ?? '') !== 'True') {
+        respond(502, ['success' => false, 'message' => 'Lead created, but existing locations could not be checked']);
+    }
+
+    $locationPayload = [
+        'client_id' => $clientId,
+        'location_name' => $locationName,
+        'location_description' => '',
+        'location_country' => 'Ireland',
+        'location_address' => $locationAddress,
+        'location_city' => $locationCity,
+        'location_state' => $locationCounty,
+        'location_zip' => $locationEircode,
+        'location_primary' => 1,
+    ];
+    $existingLocation = null;
+    foreach (($existingLocations['data'] ?? []) as $location) {
+        if (
+            is_array($location)
+            && (string) ($location['location_name'] ?? '') === $locationName
+            && (string) ($location['location_address'] ?? '') === $locationAddress
+            && (string) ($location['location_city'] ?? '') === $locationCity
+            && (string) ($location['location_state'] ?? '') === $locationCounty
+            && (string) ($location['location_zip'] ?? '') === $locationEircode
+        ) {
+            $existingLocation = $location;
+            break;
+        }
+    }
+
+    if (is_array($existingLocation)) {
+        $locationId = intval($existingLocation['location_id'] ?? 0);
+        if ($locationId && intval($existingLocation['location_primary'] ?? 0) !== 1) {
+            $locationPayload['location_id'] = $locationId;
+            $locationResult = itflowRequest($apiUrl, $apiKey, 'POST', '/api/v1/locations/update.php', $locationPayload);
+            if (($locationResult['success'] ?? '') !== 'True') {
+                respond(502, ['success' => false, 'message' => 'Lead created, but the primary location could not be updated']);
+            }
+        }
+    } else {
+        $locationResult = itflowRequest($apiUrl, $apiKey, 'POST', '/api/v1/locations/create.php', $locationPayload);
+        if (($locationResult['success'] ?? '') !== 'True') {
+            respond(502, ['success' => false, 'message' => 'Lead created, but the primary location could not be created']);
+        }
+        $locationId = intval($locationResult['data'][0]['insert_id'] ?? 0);
+    }
+
+    if (!$locationId) {
+        respond(502, ['success' => false, 'message' => 'ITFlow did not return a primary location identifier']);
+    }
+}
+
 $existingContact = itflowRequest($apiUrl, $apiKey, 'GET', '/api/v1/contacts/read.php', ['contact_email' => $email]);
 $contactId = 0;
 $existingContactRow = $existingContact['data'][0] ?? null;
@@ -193,22 +272,40 @@ if (is_array($existingContactRow) && intval($existingContactRow['contact_client_
     $contactId = intval($existingContactRow['contact_id'] ?? 0);
 }
 
+$contactPayload = [
+    'contact_name' => $name,
+    'contact_email' => $email,
+    'contact_phone' => $phone,
+    'contact_primary' => 1,
+    'contact_billing' => 1,
+    'contact_technical' => 1,
+    'client_id' => $clientId,
+];
+if ($locationId) {
+    $contactPayload['contact_location_id'] = $locationId;
+}
+
 if (!$contactId) {
-    $contactResult = itflowRequest($apiUrl, $apiKey, 'POST', '/api/v1/contacts/create.php', [
-        'contact_name' => $name,
-        'contact_email' => $email,
-        'contact_phone' => $phone,
-        'contact_primary' => 1,
-        'contact_billing' => 1,
-        'contact_technical' => 1,
-        'contact_notes' => "Website signup\nTier: {$tier}\nUsers/devices: {$users}\nConsent accepted",
-        'contact_client_id' => $clientId,
-    ]);
+    $contactPayload['contact_notes'] = "Website signup\nTier: {$tier}\nUsers/devices: {$users}\nConsent accepted";
+    $contactResult = itflowRequest($apiUrl, $apiKey, 'POST', '/api/v1/contacts/create.php', $contactPayload);
 
     if (($contactResult['success'] ?? '') !== 'True') {
         respond(502, ['success' => false, 'message' => 'Lead created, but the contact could not be created']);
     }
     $contactId = intval($contactResult['data'][0]['insert_id'] ?? 0);
+} elseif (
+    (string) ($existingContactRow['contact_name'] ?? '') !== $name
+    || (string) ($existingContactRow['contact_phone'] ?? '') !== $phone
+    || intval($existingContactRow['contact_primary'] ?? 0) !== 1
+    || intval($existingContactRow['contact_billing'] ?? 0) !== 1
+    || intval($existingContactRow['contact_technical'] ?? 0) !== 1
+    || ($locationId && intval($existingContactRow['contact_location_id'] ?? 0) !== $locationId)
+) {
+    $contactPayload['contact_id'] = $contactId;
+    $contactResult = itflowRequest($apiUrl, $apiKey, 'POST', '/api/v1/contacts/update.php', $contactPayload);
+    if (($contactResult['success'] ?? '') !== 'True') {
+        respond(502, ['success' => false, 'message' => 'Lead created, but the primary contact could not be updated']);
+    }
 }
 
 respond(201, [

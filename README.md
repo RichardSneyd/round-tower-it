@@ -25,6 +25,8 @@ The custom domain is `roundtowerit.ie`. The `public/CNAME` file is copied into e
 
 `server/signup.php` is a server-side signup bridge for the Oracle VM. It creates an
 ITFlow lead/client and contact; it does not create, activate or charge a contract.
+The contact is linked as the lead's primary contact. Optional primary location
+details on the signup form create or reuse the lead's primary ITFlow location.
 The bridge is deployed by `.github/workflows/deploy-oracle.yml`.
 
 Configure these settings in the GitHub repository:

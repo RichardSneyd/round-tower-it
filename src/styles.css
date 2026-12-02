@@ -234,6 +234,7 @@ button { color: inherit; }
 .tier-features svg { flex: 0 0 auto; margin-top: 1px; color: var(--accent); }
 .tier-button { width: 100%; margin-top: auto; }
 .signup-layout { max-width: 760px; }
+.signup-location-heading { margin-top: 28px; }
 .signup-details { margin-top: 17px; }
 .signup-consent { display: flex; align-items: flex-start; gap: 9px; margin: 17px 0 5px; color: var(--muted); font-size: 11px; line-height: 1.55; }
 .signup-consent input { width: 16px; height: 16px; margin: 1px 0 0; accent-color: var(--accent); }

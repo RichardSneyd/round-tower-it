@@ -21,6 +21,11 @@ export function SignupPage() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
+  const [locationName, setLocationName] = useState('');
+  const [locationAddress, setLocationAddress] = useState('');
+  const [locationTown, setLocationTown] = useState('');
+  const [locationCounty, setLocationCounty] = useState('');
+  const [locationEircode, setLocationEircode] = useState('');
   const [users, setUsers] = useState('5');
   const [details, setDetails] = useState('');
   const [consent, setConsent] = useState(false);
@@ -50,6 +55,11 @@ export function SignupPage() {
           name,
           email,
           phone,
+          location_name: locationName,
+          location_address: locationAddress,
+          location_city: locationTown,
+          location_county: locationCounty,
+          location_eircode: locationEircode,
           users: Number(users),
           details,
           consent,
@@ -132,6 +142,32 @@ export function SignupPage() {
                 <label className="form-field">
                   Phone number
                   <input autoComplete="tel" onChange={(event) => setPhone(event.target.value)} type="tel" value={phone} />
+                </label>
+              </div>
+              <div className="form-heading signup-location-heading">
+                <span className="eyebrow">Optional</span>
+                <h2>Primary business location</h2>
+              </div>
+              <div className="form-grid">
+                <label className="form-field">
+                  Location name
+                  <input maxLength={100} onChange={(event) => setLocationName(event.target.value)} placeholder="Main office" value={locationName} />
+                </label>
+                <label className="form-field">
+                  Street address
+                  <input autoComplete="street-address" maxLength={255} onChange={(event) => setLocationAddress(event.target.value)} value={locationAddress} />
+                </label>
+                <label className="form-field">
+                  Town / city
+                  <input autoComplete="address-level2" maxLength={100} onChange={(event) => setLocationTown(event.target.value)} value={locationTown} />
+                </label>
+                <label className="form-field">
+                  County
+                  <input autoComplete="address-level1" maxLength={100} onChange={(event) => setLocationCounty(event.target.value)} value={locationCounty} />
+                </label>
+                <label className="form-field">
+                  Eircode
+                  <input autoComplete="postal-code" maxLength={32} onChange={(event) => setLocationEircode(event.target.value)} value={locationEircode} />
                 </label>
               </div>
               <label className="form-field signup-details">
