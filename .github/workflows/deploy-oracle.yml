@@ -48,15 +48,17 @@ jobs:
           ORACLE_SSH_HOST: ${{ secrets.ORACLE_SSH_HOST }}
           ORACLE_SSH_USER: ${{ secrets.ORACLE_SSH_USER }}
           ORACLE_SSH_PORT: ${{ vars.ORACLE_SSH_PORT || '22' }}
+          ORACLE_WEB_GROUP: ${{ vars.ORACLE_WEB_GROUP || 'www-data' }}
           ITFLOW_API_KEY: ${{ secrets.ITFLOW_API_KEY }}
         run: |
+          test -n "$ITFLOW_API_KEY" || { echo "ITFLOW_API_KEY environment secret is empty or unavailable"; exit 1; }
           umask 077
           printf 'ITFLOW_API_URL=https://portal.roundtowerit.ie\nITFLOW_API_KEY=%s\n' "$ITFLOW_API_KEY" > /tmp/signup.env
           scp -P "$ORACLE_SSH_PORT" -o StrictHostKeyChecking=yes /tmp/signup.env \
             "$ORACLE_SSH_USER@$ORACLE_SSH_HOST:/tmp/signup.env"
           ssh -p "$ORACLE_SSH_PORT" -o StrictHostKeyChecking=yes \
             "$ORACLE_SSH_USER@$ORACLE_SSH_HOST" \
-            "sudo install -d -m 0700 -o root -g root /etc/roundtower-it && sudo install -o root -g www-data -m 0640 /tmp/signup.env /etc/roundtower-it/signup.env && rm -f /tmp/signup.env"
+            "sudo install -d -m 0750 -o root -g '$ORACLE_WEB_GROUP' /etc/roundtower-it && sudo install -o root -g '$ORACLE_WEB_GROUP' -m 0640 /tmp/signup.env /etc/roundtower-it/signup.env && rm -f /tmp/signup.env"
           rm -f /tmp/signup.env
 
       - name: Configure server-side SMTP delivery
@@ -64,6 +66,7 @@ jobs:
           ORACLE_SSH_HOST: ${{ secrets.ORACLE_SSH_HOST }}
           ORACLE_SSH_USER: ${{ secrets.ORACLE_SSH_USER }}
           ORACLE_SSH_PORT: ${{ vars.ORACLE_SSH_PORT || '22' }}
+          ORACLE_WEB_GROUP: ${{ vars.ORACLE_WEB_GROUP || 'www-data' }}
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
           SMTP_PORT: ${{ secrets.SMTP_PORT }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
@@ -84,6 +87,6 @@ jobs:
             "$ORACLE_SSH_USER@$ORACLE_SSH_HOST:/tmp/email.env"
           ssh -p "$ORACLE_SSH_PORT" -o StrictHostKeyChecking=yes \
             "$ORACLE_SSH_USER@$ORACLE_SSH_HOST" \
-            "sudo install -d -m 0700 -o root -g root /etc/roundtower-it && sudo install -o root -g www-data -m 0640 /tmp/email.env /etc/roundtower-it/email.env && rm -f /tmp/email.env"
+            "sudo install -d -m 0750 -o root -g '$ORACLE_WEB_GROUP' /etc/roundtower-it && sudo install -o root -g '$ORACLE_WEB_GROUP' -m 0640 /tmp/email.env /etc/roundtower-it/email.env && rm -f /tmp/email.env"
           rm -f /tmp/email.env
 

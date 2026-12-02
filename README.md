@@ -44,6 +44,7 @@ Configure these settings in the GitHub repository:
 | Secret | `SMTP_FROM` | Optional envelope sender, defaults to `website@roundtowerit.ie` |
 | Secret | `EMAIL_TO` | Optional destination, defaults to `info@roundtowerit.ie` |
 | Variable | `ORACLE_SSH_PORT` | Optional SSH port, defaults to `22` |
+| Variable | `ORACLE_WEB_GROUP` | Optional web-server group allowed to read runtime config; defaults to `www-data` (set to `apache` if that is the PHP worker group) |
 | Variable | `ORACLE_SIGNUP_DEPLOY_PATH` | Optional deploy path, defaults to `/var/www/portal.roundtowerit.ie/api` |
 
 You do not need a separate `ITFLOW_API_SECRET` GitHub secret for the REST API
