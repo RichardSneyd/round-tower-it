@@ -16,24 +16,6 @@ interface Enquiry {
   details: string;
 }
 
-function createMailto(enquiry: Enquiry) {
-  const subject = `Website enquiry from ${enquiry.business}`;
-  const body = [
-    `Name: ${enquiry.name}`,
-    `Business: ${enquiry.business}`,
-    `Email: ${enquiry.email}`,
-    `Phone: ${enquiry.phone}`,
-    `Location: ${enquiry.town}`,
-    `Interested in: ${enquiry.services.length ? enquiry.services.join(', ') : 'General enquiry'}`,
-    `Preferred timeline: ${enquiry.timeline}`,
-    '',
-    'Project or support details:',
-    enquiry.details || 'Not provided',
-  ].join('\n');
-
-  return `mailto:info@roundtowerit.ie?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}
-
 export function ContactPage() {
   const [searchParams] = useSearchParams();
   const preselectedService = searchParams.get('service');
@@ -49,7 +31,10 @@ export function ContactPage() {
     timeline: 'Within 2–4 weeks',
     details: workshop ? `I'm interested in the "${workshop}" workshop.` : '',
   }));
-  const [emailDraft, setEmailDraft] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+  const [consent, setConsent] = useState(false);
   usePageMeta(
     'Contact Round Tower IT | Waterford IT Support',
     'Contact Round Tower IT in Ardmore for managed IT support, business IT support, Microsoft 365, and cybersecurity in Waterford and East Cork.',
@@ -68,9 +53,31 @@ export function ContactPage() {
     }));
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setEmailDraft(createMailto(enquiry));
+    if (!consent) {
+      setSubmitError('Please accept the consent before sending.');
+      return;
+    }
+    setSubmitting(true);
+    setSubmitError('');
+
+    try {
+      const response = await fetch('https://portal.roundtowerit.ie/api/email.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...enquiry, website: '', consent }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || 'We could not send your enquiry');
+      }
+      setSubmitted(true);
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : 'We could not send your enquiry');
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -83,20 +90,14 @@ export function ContactPage() {
       <section className="section contact-section">
         <div className="container contact-layout">
           <div>
-            {emailDraft ? (
+            {submitted ? (
               <div className="enquiry-confirmation" role="status">
                 <span className="confirmation-icon"><CheckCircle2 size={26} /></span>
-                <span className="eyebrow">Your enquiry is ready</span>
-                <h2>One more step to send it.</h2>
-                <p>
-                  Your email app should open with the details filled in. The
-                  enquiry is only sent when you press send in your email app.
-                </p>
-                <a className="button button-primary" href={emailDraft}>
-                  Open email draft <Mail size={16} />
-                </a>
-                <button className="text-button" onClick={() => setEmailDraft('')} type="button">
-                  Edit my enquiry
+                <span className="eyebrow">Enquiry sent</span>
+                <h2>Thank you for getting in touch.</h2>
+                <p>We have received your details and will respond as soon as possible.</p>
+                <button className="text-button" onClick={() => setSubmitted(false)} type="button">
+                  Send another enquiry
                 </button>
               </div>
             ) : (
@@ -140,8 +141,15 @@ export function ContactPage() {
                 <label className="form-field">A little more about it
                   <textarea onChange={(event) => update('details', event.target.value)} placeholder="What are you hoping to improve? Any useful details about your team or premises?" rows={5} value={enquiry.details} />
                 </label>
-                <p className="form-note">This site prepares an email addressed to Round Tower IT. It does not send or store your information; you review and send the email yourself.</p>
-                <button className="button button-primary form-submit" type="submit">Prepare enquiry email <ArrowRight size={16} /></button>
+                <label className="signup-consent">
+                  <input checked={consent} onChange={(event) => setConsent(event.target.checked)} required type="checkbox" />
+                  <span>I consent to Round Tower IT storing these details and contacting me about this enquiry.</span>
+                </label>
+                <p className="form-note">Your details are sent directly to Round Tower IT. We only use them to respond to this enquiry.</p>
+                {submitError && <p className="signup-error" role="alert">{submitError}</p>}
+                <button className="button button-primary form-submit" disabled={submitting} type="submit">
+                  {submitting ? 'Sending…' : 'Send enquiry'} <ArrowRight size={16} />
+                </button>
               </form>
             )}
           </div>

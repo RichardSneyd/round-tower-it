@@ -1,0 +1,89 @@
+name: Deploy signup service to Oracle VM
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - 'server/**'
+      - '.github/workflows/deploy-oracle.yml'
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: oracle-production
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install SSH key
+        uses: shimataro/ssh-key-action@v2
+        with:
+          key: ${{ secrets.ORACLE_SSH_KEY }}
+          known_hosts: ${{ secrets.ORACLE_KNOWN_HOSTS }}
+          if_key_exists: replace
+
+      - name: Upload signup service
+        env:
+          ORACLE_SSH_HOST: ${{ secrets.ORACLE_SSH_HOST }}
+          ORACLE_SSH_USER: ${{ secrets.ORACLE_SSH_USER }}
+          ORACLE_SSH_PORT: ${{ vars.ORACLE_SSH_PORT || '22' }}
+          ORACLE_DEPLOY_PATH: ${{ vars.ORACLE_SIGNUP_DEPLOY_PATH || '/var/www/portal.roundtowerit.ie/api' }}
+        run: |
+          scp -P "$ORACLE_SSH_PORT" -o StrictHostKeyChecking=yes \
+            server/signup.php \
+            "$ORACLE_SSH_USER@$ORACLE_SSH_HOST:/tmp/signup.php"
+          scp -P "$ORACLE_SSH_PORT" -o StrictHostKeyChecking=yes \
+            server/email.php \
+            "$ORACLE_SSH_USER@$ORACLE_SSH_HOST:/tmp/email.php"
+
+          ssh -p "$ORACLE_SSH_PORT" -o StrictHostKeyChecking=yes \
+            "$ORACLE_SSH_USER@$ORACLE_SSH_HOST" \
+            "php -l /tmp/signup.php && php -l /tmp/email.php && sudo install -d -m 0755 '$ORACLE_DEPLOY_PATH' && sudo install -o www-data -g www-data -m 0644 /tmp/signup.php '$ORACLE_DEPLOY_PATH/signup.php' && sudo install -o www-data -g www-data -m 0644 /tmp/email.php '$ORACLE_DEPLOY_PATH/email.php' && rm -f /tmp/signup.php /tmp/email.php"
+
+      - name: Configure server-side ITFlow credential
+        env:
+          ORACLE_SSH_HOST: ${{ secrets.ORACLE_SSH_HOST }}
+          ORACLE_SSH_USER: ${{ secrets.ORACLE_SSH_USER }}
+          ORACLE_SSH_PORT: ${{ vars.ORACLE_SSH_PORT || '22' }}
+          ITFLOW_API_KEY: ${{ secrets.ITFLOW_API_KEY }}
+        run: |
+          umask 077
+          printf 'ITFLOW_API_URL=https://portal.roundtowerit.ie\nITFLOW_API_KEY=%s\n' "$ITFLOW_API_KEY" > /tmp/signup.env
+          scp -P "$ORACLE_SSH_PORT" -o StrictHostKeyChecking=yes /tmp/signup.env \
+            "$ORACLE_SSH_USER@$ORACLE_SSH_HOST:/tmp/signup.env"
+          ssh -p "$ORACLE_SSH_PORT" -o StrictHostKeyChecking=yes \
+            "$ORACLE_SSH_USER@$ORACLE_SSH_HOST" \
+            "sudo install -d -m 0700 -o root -g root /etc/roundtower-it && sudo install -o root -g www-data -m 0640 /tmp/signup.env /etc/roundtower-it/signup.env && rm -f /tmp/signup.env"
+          rm -f /tmp/signup.env
+
+      - name: Configure server-side SMTP delivery
+        env:
+          ORACLE_SSH_HOST: ${{ secrets.ORACLE_SSH_HOST }}
+          ORACLE_SSH_USER: ${{ secrets.ORACLE_SSH_USER }}
+          ORACLE_SSH_PORT: ${{ vars.ORACLE_SSH_PORT || '22' }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          SMTP_FROM: ${{ secrets.SMTP_FROM }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+        run: |
+          umask 077
+          {
+            printf 'EMAIL_TO=%s\n' "${EMAIL_TO:-info@roundtowerit.ie}"
+            printf 'SMTP_HOST=%s\n' "$SMTP_HOST"
+            printf 'SMTP_PORT=%s\n' "${SMTP_PORT:-587}"
+            printf 'SMTP_USER=%s\n' "$SMTP_USER"
+            printf 'SMTP_PASS=%s\n' "$SMTP_PASS"
+            printf 'SMTP_FROM=%s\n' "${SMTP_FROM:-website@roundtowerit.ie}"
+          } > /tmp/email.env
+          scp -P "$ORACLE_SSH_PORT" -o StrictHostKeyChecking=yes /tmp/email.env \
+            "$ORACLE_SSH_USER@$ORACLE_SSH_HOST:/tmp/email.env"
+          ssh -p "$ORACLE_SSH_PORT" -o StrictHostKeyChecking=yes \
+            "$ORACLE_SSH_USER@$ORACLE_SSH_HOST" \
+            "sudo install -d -m 0700 -o root -g root /etc/roundtower-it && sudo install -o root -g www-data -m 0640 /tmp/email.env /etc/roundtower-it/email.env && rm -f /tmp/email.env"
+          rm -f /tmp/email.env
+
