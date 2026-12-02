@@ -31,7 +31,7 @@ export function SignupPage() {
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [confirmation, setConfirmation] = useState('');
+  const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
 
   usePageMeta(
@@ -43,7 +43,6 @@ export function SignupPage() {
     event.preventDefault();
     setSubmitting(true);
     setError('');
-    setConfirmation('');
 
     try {
       const response = await fetch('https://portal.roundtowerit.ie/api/signup.php', {
@@ -70,7 +69,7 @@ export function SignupPage() {
       if (!response.ok || !result.success) {
         throw new Error(result.message || 'We could not submit your request');
       }
-      setConfirmation(result.message);
+      setSubmitted(true);
       await fetch('https://portal.roundtowerit.ie/api/email.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -103,12 +102,15 @@ export function SignupPage() {
       />
       <section className="section contact-section">
         <div className="container signup-layout">
-          {confirmation ? (
+          {submitted ? (
             <div className="enquiry-confirmation signup-confirmation" role="status">
               <span className="confirmation-icon"><CheckCircle2 size={26} /></span>
-              <span className="eyebrow">Request received</span>
-              <h2>Thank you.</h2>
-              <p>{confirmation}. We will contact you shortly to confirm the next step.</p>
+              <span className="eyebrow">Enquiry sent</span>
+              <h2>Thank you for getting in touch.</h2>
+              <p>We have received your details and will respond as soon as possible.</p>
+              <button className="text-button" onClick={() => setSubmitted(false)} type="button">
+                Send another enquiry
+              </button>
             </div>
           ) : (
             <form className="contact-form" onSubmit={handleSubmit}>
