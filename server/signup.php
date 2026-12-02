@@ -131,6 +131,7 @@ function itflowRequest(string $apiUrl, string $apiKey, string $method, string $p
             'Accept: application/json',
             'Content-Type: application/json',
         ],
+        CURLOPT_USERAGENT => 'Round Tower IT signup bridge',
         CURLOPT_TIMEOUT => 20,
     ]);
 
@@ -144,6 +145,13 @@ function itflowRequest(string $apiUrl, string $apiKey, string $method, string $p
     curl_close($ch);
 
     if ($error !== '' || $status >= 400) {
+        error_log(sprintf(
+            'ITFlow signup API request failed: %s %s (HTTP %d)%s',
+            $method,
+            $path,
+            $status,
+            $error !== '' ? ': ' . $error : ''
+        ));
         return ['success' => false, 'http_status' => $status, 'message' => $error ?: 'ITFlow request failed'];
     }
 
