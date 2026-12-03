@@ -1,11 +1,13 @@
 import {
   ArrowRight,
   Check,
+  ChevronDown,
   Crown,
   Medal,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PageIntro } from '../components/PageIntro';
+import { services } from '../data/siteData';
 import { usePageMeta } from '../hooks/usePageMeta';
 
 const supportTiers = [
@@ -18,7 +20,7 @@ const supportTiers = [
     price: '€85/hour',
     priceDetail: 'Remote · €110/hour on-site · €160/hour emergency · 1-hour minimum',
     bestFor: 'Occasional repairs for micro-businesses',
-    features: ['Billed per incident', 'Hourly helpdesk support', 'Best-effort 24–48 hour response'],
+    features: ['Remote or on-site support', 'Emergency and out-of-hours available'],
   },
   {
     name: 'Watchdog',
@@ -29,7 +31,7 @@ const supportTiers = [
     price: 'Starting from €175/month',
     priceDetail: 'Includes up to 5 users; €35/user thereafter',
     bestFor: 'Small teams that want proactive patching and alerts',
-    features: ['24/7 RMM monitoring and patching', 'Managed antivirus / EDR and DNS filtering', 'Next-business-day support'],
+    features: ['24/7 monitoring and patching', 'Managed EDR and DNS filtering'],
   },
   {
     name: 'Co-Managed IT',
@@ -40,7 +42,7 @@ const supportTiers = [
     price: '€50/user/month',
     priceDetail: 'Minimum €500/month · 10+ users',
     bestFor: 'Businesses with 1 internal IT generalist',
-    features: ['Shared RMM and Microsoft 365 access', 'Tier 2/3 escalations and leave cover', 'Under 4-hour escalation response'],
+    features: ['Shared RMM and Microsoft 365 access', 'Tier 2/3 escalation and leave cover'],
   },
   {
     name: 'Total Care',
@@ -51,7 +53,7 @@ const supportTiers = [
     price: 'Starting from €375/month',
     priceDetail: 'Includes up to 5 users; €75/user thereafter',
     bestFor: 'SMEs outsourcing their entire IT department',
-    features: ['Unlimited remote support', 'Full Microsoft 365 administration', 'Under 2-hour response'],
+    features: ['Unlimited remote helpdesk', 'Full Microsoft 365 administration'],
   },
 ];
 
@@ -64,6 +66,8 @@ const tierComparison = [
   ['Vendor & M365 admin', 'Hourly', 'Basic licence management', 'Shared M365 admin + project/network escalations', 'Full M365 admin · joiners/leavers · vendor liaison'],
 ];
 
+const otherServices = services.filter(({ id }) => id !== 'msp');
+
 export function ServicesPage() {
   usePageMeta(
     'Managed IT & Business IT Support in Waterford | Round Tower IT',
@@ -71,18 +75,18 @@ export function ServicesPage() {
   );
 
   return (
-    <>
+    <div className="support-plans-page">
       <PageIntro
-        eyebrow="Local managed IT services · Ardmore, Co. Waterford"
-        title="Business IT support for Waterford & East Cork."
-        description="Choose the level of IT support that matches your team: from pay-as-you-go repairs to a complete outsourced IT department."
+        eyebrow="Managed IT support plans · Ardmore, Co. Waterford"
+        title="Choose a support tier for your business."
+        description="Four clear plans—from occasional repairs to a fully managed IT department. Compare your options and request the tier that suits your team."
       />
       <section className="section services-detail">
-        <div className="container tier-section">
+        <div className="container tier-section" id="support-plans">
           <div className="section-heading tier-heading">
             <span className="eyebrow">Choose the level of support that fits</span>
-            <h2>Four clear ways to look after <em>your IT.</em></h2>
-            <p>From occasional repairs to a fully managed IT department, compare the options and start at the level your business needs.</p>
+            <h2>Four clear <em>support tiers.</em></h2>
+            <p>From occasional repairs to fully managed IT, start at the level your business needs.</p>
           </div>
           <div className="tier-grid">
             {supportTiers.map(({ name, tier, rank, rankIcon: RankIcon, subtitle, price, priceDetail, bestFor, features }) => (
@@ -106,19 +110,20 @@ export function ServicesPage() {
                   className="button button-primary tier-button"
                   to={`/signup?plan=${encodeURIComponent(`${tier}: ${name}`)}`}
                 >
-                  Discuss {name} <ArrowRight size={15} />
+                  Request this tier <ArrowRight size={15} />
                 </Link>
               </article>
             ))}
           </div>
-          <div className="tier-comparison">
-            <div className="tier-comparison-heading">
+          <details className="tier-comparison">
+            <summary className="tier-comparison-heading">
               <div>
                 <span className="eyebrow">Compare support tiers</span>
-                <h2>What is included</h2>
+                <h2>Full feature comparison</h2>
               </div>
-              <p>All prices exclude VAT unless agreed otherwise. Storage and specialist project work may be additional.</p>
-            </div>
+              <span className="tier-comparison-action">View details <ChevronDown size={17} /></span>
+            </summary>
+            <p className="tier-comparison-note">All prices exclude VAT unless agreed otherwise. Storage and specialist project work may be additional.</p>
             <div className="tier-table-wrap">
               <table className="tier-table">
                 <thead>
@@ -141,9 +146,35 @@ export function ServicesPage() {
                 </tbody>
               </table>
             </div>
+          </details>
+        </div>
+      </section>
+
+      <section className="section other-services-section" id="other-services">
+        <div className="container">
+          <div className="section-heading">
+            <span className="eyebrow">Additional expertise</span>
+            <h2>Other services, <em>when you need them.</em></h2>
+            <p>Managed IT is the core. You can also call on us for focused projects and practical help around your wider technology.</p>
+          </div>
+          <div className="other-service-grid">
+            {otherServices.map(({ id, category, title, tagline, icon: Icon }) => (
+              <article className="other-service-card" key={id}>
+                <span className="icon-tile"><Icon size={20} /></span>
+                <span className="other-service-category">{category}</span>
+                <h3>{title}</h3>
+                <p>{tagline}</p>
+                <Link
+                  className="card-link"
+                  to={id === 'training' ? '/training' : `/contact?service=${encodeURIComponent(category)}`}
+                >
+                  {id === 'training' ? 'Explore training' : 'Discuss a project'} <ArrowRight size={15} />
+                </Link>
+              </article>
+            ))}
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

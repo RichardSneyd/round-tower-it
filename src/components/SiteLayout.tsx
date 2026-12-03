@@ -12,10 +12,9 @@ import {
 import { Link, NavLink, useLocation } from 'react-router-dom';
 
 const links = [
-  { to: '/', label: 'Home' },
-  { to: '/services', label: 'Services' },
-  { to: '/training', label: 'IT training' },
-  { to: '/coverage', label: 'Coverage' },
+  { to: '/services', label: 'Support plans' },
+  { to: '/services#other-services', label: 'Other services' },
+  { to: '/contact', label: 'Contact' },
 ];
 
 function Brand({
@@ -52,7 +51,7 @@ function Brand({
         <span className={inverted ? 'brand-name brand-name-light' : 'brand-name'}>
           Round Tower <span>IT</span>
         </span>
-        <span className="brand-tagline">Managed IT · Networks · Web Development</span>
+        <span className="brand-tagline">Managed IT · Cybersecurity · Microsoft 365</span>
       </span>
     </span>
   );
@@ -65,12 +64,16 @@ export function SiteLayout({ children }: { children: ReactNode }) {
     if (savedTheme === 'light' || savedTheme === 'dark') return savedTheme;
     return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   });
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
     setMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [pathname]);
+    if (hash) {
+      document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [pathname, hash]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -99,8 +102,12 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               <NavLink
                 key={link.to}
                 to={link.to}
-                end={link.to === '/'}
-                className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}
+                className={({ isActive }) => {
+                  const hashMatches = link.to === '/services#other-services'
+                    ? hash === '#other-services'
+                    : link.to !== '/services' || hash !== '#other-services';
+                  return isActive && hashMatches ? 'nav-link active' : 'nav-link';
+                }}
               >
                 {link.label}
               </NavLink>
@@ -115,8 +122,8 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           >
             {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
           </button>
-          <Link className="button button-primary nav-cta" to="/contact?service=Managed%20IT%20%26%20MSP">
-            Discuss managed IT <ArrowRight size={16} />
+          <Link className="button button-primary nav-cta" to="/services">
+            Compare plans <ArrowRight size={16} />
           </Link>
           <button
             aria-expanded={menuOpen}
@@ -134,8 +141,12 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               <NavLink
                 key={link.to}
                 to={link.to}
-                end={link.to === '/'}
-                className={({ isActive }) => isActive ? 'mobile-nav-link active' : 'mobile-nav-link'}
+                className={({ isActive }) => {
+                  const hashMatches = link.to === '/services#other-services'
+                    ? hash === '#other-services'
+                    : link.to !== '/services' || hash !== '#other-services';
+                  return isActive && hashMatches ? 'mobile-nav-link active' : 'mobile-nav-link';
+                }}
               >
                 {link.label}
               </NavLink>
@@ -149,8 +160,8 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
               {theme === 'light' ? 'Dark mode' : 'Light mode'}
             </button>
-            <Link className="button button-primary mobile-cta" to="/contact?service=Managed%20IT%20%26%20MSP">
-              Discuss managed IT <ArrowRight size={16} />
+            <Link className="button button-primary mobile-cta" to="/services">
+              Compare support plans <ArrowRight size={16} />
             </Link>
             <a className="mobile-email" href="tel:+353851620158"><Phone size={15} /> 085 162 0158</a>
             <a className="mobile-email" href="mailto:info@roundtowerit.ie">info@roundtowerit.ie</a>
@@ -163,19 +174,20 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           <div className="footer-about">
             <Link className="brand-link" to="/"><Brand inverted /></Link>
             <p>
-              One local technology partner, from dependable business networks
-              to managed IT, website development and maintenance, custom software,
-              and practical staff training.
+              Local managed IT, cybersecurity and Microsoft 365 support, with
+              website, network, software and training services when your
+              business needs them.
             </p>
             <span className="availability"><i /> Supporting the N25 corridor</span>
           </div>
           <div>
             <h2>Explore</h2>
             <ul className="footer-links">
-              {links.slice(1).map((link) => (
+              {links.map((link) => (
                 <li key={link.to}><Link to={link.to}>{link.label}</Link></li>
               ))}
-              <li><Link to="/contact">Contact</Link></li>
+              <li><Link to="/training">IT training</Link></li>
+              <li><Link to="/coverage">Coverage</Link></li>
             </ul>
           </div>
           <div>

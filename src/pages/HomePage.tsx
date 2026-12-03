@@ -1,117 +1,149 @@
-import { useState } from 'react';
 import {
-  ArrowDown,
   ArrowRight,
   Check,
+  Crown,
+  LifeBuoy,
   MapPin,
-  MoveUpRight,
-  Radio,
+  Medal,
+  MessagesSquare,
+  MousePointerClick,
   ShieldCheck,
-  Sparkles,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { services } from '../data/siteData';
 import { usePageMeta } from '../hooks/usePageMeta';
 
-const recommendations: Record<string, { title: string; detail: string }> = {
-  'Managed IT & MSP': {
-    title: 'A calmer, more secure day-to-day',
-    detail: 'Start with a conversation about support, devices, Microsoft 365, and what is keeping your team from working smoothly.',
+const supportPlans = [
+  {
+    tier: 'Tier 1',
+    name: 'Pay-As-You-Go',
+    rank: 'Bronze',
+    price: '€85/hr remote',
+    detail: 'On-site €110/hr · after hours €160/hr',
+    tone: 'bronze',
+    Icon: Medal,
   },
-  'Cabling & Wi-Fi': {
-    title: 'A network that works where you do',
-    detail: 'Plan a site visit to review Wi-Fi coverage, cabling, and connectivity across your premises.',
+  {
+    tier: 'Tier 2',
+    name: 'Watchdog',
+    rank: 'Silver',
+    price: 'From €175/mo',
+    detail: 'Up to 5 users · then €35/user',
+    tone: 'silver',
+    Icon: Medal,
   },
-  'Web Development & Maintenance': {
-    title: 'A business website that stays up to date',
-    detail: 'Talk about a new website, a redesign, or ongoing updates, security, and maintenance.',
+  {
+    tier: 'Tier 3',
+    name: 'Co-Managed IT',
+    rank: 'Gold',
+    price: '€50/user/mo',
+    detail: 'Minimum €500/mo',
+    tone: 'gold',
+    Icon: Medal,
   },
-  'Custom Software & Automation': {
-    title: 'A useful next step for your business',
-    detail: 'Talk through a custom business tool, a system integration, or a repetitive process that could be automated.',
+  {
+    tier: 'Tier 4',
+    name: 'Total Care',
+    rank: 'Platinum',
+    price: 'From €375/mo',
+    detail: 'Up to 5 users · then €75/user',
+    tone: 'platinum',
+    Icon: Crown,
   },
-  'IT Training': {
-    title: 'Practical skills for your whole team',
-    detail: 'Find a friendly, hands-on training session that fits the tools and needs of your staff.',
-  },
-};
+];
 
 export function HomePage() {
-  const [focus, setFocus] = useState('Managed IT & MSP');
-  const [team, setTeam] = useState('5–15 people');
   usePageMeta(
     'Managed IT Support in Waterford & East Cork | Round Tower IT',
-    'Local managed IT support for small businesses in Waterford and East Cork. Microsoft 365, cybersecurity, backups, helpdesk and on-site IT support from Ardmore.',
+    'Choose clear IT support tiers for your business in Waterford and East Cork, from pay-as-you-go repairs to fully managed IT.',
   );
 
   return (
     <>
-      <section className="hero">
+      <section className="hero hero-support">
         <div className="hero-grid-pattern" />
         <div className="container hero-layout">
           <div className="hero-copy">
             <span className="eyebrow eyebrow-pill"><MapPin size={14} /> Ardmore-based · Waterford & East Cork</span>
-            <h1>Managed IT support for businesses in <em>Waterford & East Cork.</em></h1>
+            <h1>IT support that helps your business <em>keep moving.</em></h1>
             <p className="hero-lede">
-              Reliable IT support for small businesses, professional practices,
-              and local teams. One local point of contact for Microsoft 365,
-              cybersecurity, backups, helpdesk, and on-site support.
+              Local, dependable support for your people, devices and Microsoft 365.
+              Choose the level that fits—from occasional repairs to a fully managed IT team.
             </p>
             <div className="hero-actions">
-              <Link className="button button-primary" to="/contact?service=Managed%20IT%20%26%20MSP">Discuss managed IT support <ArrowRight size={17} /></Link>
-              <Link className="text-link" to="/services">Explore IT services <MoveUpRight size={16} /></Link>
+              <Link className="button button-primary" to="/services">Compare support plans <ArrowRight size={17} /></Link>
+              <Link className="text-link" to="/contact?service=Managed%20IT%20%26%20MSP">Talk to a local IT partner</Link>
             </div>
             <div className="hero-proof">
-              <span><Check size={15} /> Proactive business IT support</span>
+              <span><Check size={15} /> Clear support tiers</span>
               <span><Check size={15} /> Local, personal service</span>
-              <span><Check size={15} /> Microsoft 365 & cybersecurity</span>
+              <span><Check size={15} /> Support that can grow with you</span>
             </div>
           </div>
-          <div className="hero-art" aria-label="Illustration of the Round Tower IT network">
-            <div className="orbit orbit-one" />
-            <div className="orbit orbit-two" />
-            <div className="tower-illustration">
-              <div className="tower-cap" />
-              <div className="tower-level"><i /><i /><span /></div>
-              <div className="tower-level"><i /><i /><span /></div>
-              <div className="tower-level"><i /><i /><span /></div>
-              <div className="tower-base"><span /></div>
+          <div className="plan-picker">
+            <div className="plan-picker-heading">
+              <span className="eyebrow">Four ways to work together</span>
+              <h2>Choose your support level</h2>
             </div>
-            <div className="art-chip chip-network"><Radio size={16} /><span>Connected</span><i /></div>
-            <div className="art-chip chip-secure"><ShieldCheck size={17} /><span>Well looked after</span></div>
-            <span className="art-caption">A solid foundation for your business</span>
-          </div>
-        </div>
-        <div className="hero-bottom">
-          <div className="container hero-bottom-inner">
-            <span>Built around your business</span>
-            <ArrowDown size={16} />
-            <span>Rooted in Ardmore, reaching along the N25</span>
+            <div className="plan-picker-list">
+              {supportPlans.map(({ tier, name, rank, price, detail, tone, Icon }) => (
+                <Link
+                  className={`plan-picker-row plan-picker-${tone}`}
+                  key={tier}
+                  to={`/signup?plan=${encodeURIComponent(`${tier}: ${name}`)}`}
+                >
+                  <span className="plan-picker-icon"><Icon size={18} /></span>
+                  <span className="plan-picker-name">
+                    <span>{rank} · {tier}</span>
+                    <strong>{name}</strong>
+                  </span>
+                  <span className="plan-picker-price">
+                    <strong>{price}</strong>
+                    <small>{detail}</small>
+                  </span>
+                  <ArrowRight className="plan-picker-arrow" size={17} />
+                </Link>
+              ))}
+            </div>
+            <Link className="plan-picker-compare" to="/services">
+              Compare all inclusions and response times <ArrowRight size={15} />
+            </Link>
+            <small className="plan-picker-disclaimer">Prices exclude VAT. See full plan details for terms.</small>
           </div>
         </div>
       </section>
 
-      <section className="section section-services">
+      <section className="section support-steps">
         <div className="container">
           <div className="section-heading">
-            <span className="eyebrow">Managed IT services for local businesses</span>
-            <h2>Business IT support across <em>Waterford & East Cork.</em></h2>
-            <p>Start with managed IT support, cybersecurity, and Microsoft 365. Add network, website, or software help when your business needs it.</p>
+            <span className="eyebrow"><ShieldCheck size={14} /> Straightforward from day one</span>
+            <h2>Support that fits the way <em>your team works.</em></h2>
+            <p>From choosing a plan to getting help, we’ll make each step clear.</p>
           </div>
-          <div className="service-grid">
-            {services.map(({ id, title, summary, icon: Icon, category }) => (
-              <article className="service-card" key={id}>
-                <div className="service-card-top">
-                  <span className="icon-tile"><Icon size={21} /></span>
-                  <span className="service-index">{category}</span>
-                </div>
-                <h3>{title}</h3>
-                <p>{summary}</p>
-                <Link className="card-link" to={id === 'training' ? '/training' : '/services'}>
-                  Find out more <ArrowRight size={15} />
-                </Link>
-              </article>
-            ))}
+          <div className="support-step-grid">
+            <article>
+              <div className="support-step-icon">
+                <MousePointerClick size={20} aria-hidden="true" />
+                <span>01</span>
+              </div>
+              <h3>Choose a tier</h3>
+              <p>Compare the plans, or tell us what kind of help you need.</p>
+            </article>
+            <article>
+              <div className="support-step-icon">
+                <MessagesSquare size={20} aria-hidden="true" />
+                <span>02</span>
+              </div>
+              <h3>Talk it through</h3>
+              <p>We’ll review your setup, confirm the fit, and answer your questions.</p>
+            </article>
+            <article>
+              <div className="support-step-icon">
+                <LifeBuoy size={20} aria-hidden="true" />
+                <span>03</span>
+              </div>
+              <h3>Get the right support</h3>
+              <p>Know who to contact and what’s included from day one.</p>
+            </article>
           </div>
         </div>
       </section>
@@ -122,10 +154,8 @@ export function HomePage() {
             <span className="eyebrow">Small enough to know you</span>
             <h2>Nearby when it matters.<br /><em>Thoughtful all the time.</em></h2>
             <p>
-              Get local IT support from one point of contact who understands
-              your systems. We support businesses in Ardmore, Dungarvan,
-              Youghal, Lismore, Cappoquin, and Midleton with managed IT,
-              cybersecurity, and on-site help.
+              Work with a local IT partner who gets to know your systems and
+              your people. Supporting businesses across Waterford and East Cork.
             </p>
             <Link className="button button-light" to="/coverage">Where we work <ArrowRight size={16} /></Link>
           </div>
@@ -139,39 +169,22 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="section section-finder">
-        <div className="container finder-layout">
-          <div className="finder-intro">
-            <span className="eyebrow"><Sparkles size={14} /> Find the right IT support</span>
-            <h2>What does your business <em>need help with?</em></h2>
-            <p>Choose a service and we’ll prepare your enquiry with the right details. No automated quotes or guesswork.</p>
+      <section className="other-services-band">
+        <div className="container other-services-band-inner">
+          <div>
+            <span className="eyebrow">More than managed IT</span>
+            <p>Need Wi-Fi or cabling, a website, custom software, or team training?</p>
           </div>
-          <div className="finder-card">
-            <label className="field-label" htmlFor="focus">What are you looking at?</label>
-            <select id="focus" value={focus} onChange={(event) => setFocus(event.target.value)}>
-              {Object.keys(recommendations).map((item) => <option key={item}>{item}</option>)}
-            </select>
-            <label className="field-label" htmlFor="team-size">Your team</label>
-            <select id="team-size" value={team} onChange={(event) => setTeam(event.target.value)}>
-              {['Just me', '2–4 people', '5–15 people', '16–50 people', '50+ people'].map((item) => <option key={item}>{item}</option>)}
-            </select>
-            <div className="recommendation">
-              <span className="recommendation-tag">A good first conversation</span>
-              <h3>{recommendations[focus].title}</h3>
-              <p>{recommendations[focus].detail}</p>
-              <span className="recommendation-team">For a team of {team.toLowerCase()}</span>
-              <Link className="button button-primary" to={`/contact?service=${encodeURIComponent(focus)}`}>
-                Tell us a little more <ArrowRight size={16} />
-              </Link>
-            </div>
-          </div>
+          <Link className="text-link" to="/services#other-services">
+            Explore other services <ArrowRight size={16} />
+          </Link>
         </div>
       </section>
 
       <section className="closing-band">
         <div className="container closing-inner">
-          <div><span className="eyebrow">A good first step</span><h2>Let’s make your technology <em>make sense.</em></h2></div>
-          <Link className="button button-light" to="/contact?service=Managed%20IT%20%26%20MSP">Discuss managed IT support <ArrowRight size={16} /></Link>
+          <div><span className="eyebrow">Not sure where to start?</span><h2>Talk to a local IT partner about <em>what your business needs.</em></h2></div>
+          <Link className="button button-light" to="/contact?service=Managed%20IT%20%26%20MSP">Start a conversation <ArrowRight size={16} /></Link>
         </div>
       </section>
     </>
